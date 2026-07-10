@@ -1,0 +1,29 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Environment Variables
+.env
+
+# Private logs
+logs/real_auth.log
+logs/real_*.log
+
+# Generated reports
+reports/*.csv
+reports/*.png
+reports/*.json
+
+# OS Files
+.DS_Store
+Thumbs.db

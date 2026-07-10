@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Linux Security Log Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div class="container header-content">
+            <div>
+                <h1>Linux Security Log Analyzer</h1>
+
+                <p>
+                    Simple SSH authentication monitoring dashboard
+                </p>
+            </div>
+
+            <div class="status-badge">
+                System Active
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        {% if not report_available %}
+
+            <section class="message-box">
+                <h2>No security report found</h2>
+
+                <p>
+                    Generate the sample logs and run the analyzer first.
+                </p>
+
+                <pre>python generator/generate_logs.py
+python analyzer.py
+python app.py</pre>
+            </section>
+
+        {% else %}
+
+            <section class="section-heading">
+                <h2>Security Overview</h2>
+
+                <p>
+                    Summary of detected SSH authentication threats
+                </p>
+            </section>
+
+            <section class="summary-grid">
+
+                <div class="summary-card total-card">
+                    <span class="card-label">
+                        Total Alerts
+                    </span>
+
+                    <strong class="card-number">
+                        {{ total_alerts }}
+                    </strong>
+
+                    <span class="card-description">
+                        Detected suspicious IP addresses
+                    </span>
+                </div>
+
+                <div class="summary-card critical-card">
+                    <span class="card-label">
+                        Critical Alerts
+                    </span>
+
+                    <strong class="card-number">
+                        {{ critical_alerts }}
+                    </strong>
+
+                    <span class="card-description">
+                        Require immediate attention
+                    </span>
+                </div>
+
+                <div class="summary-card high-card">
+                    <span class="card-label">
+                        High Alerts
+                    </span>
+
+                    <strong class="card-number">
+                        {{ high_alerts }}
+                    </strong>
+
+                    <span class="card-description">
+                        High-risk authentication activity
+                    </span>
+                </div>
+
+                <div class="summary-card suspicious-card">
+                    <span class="card-label">
+                        Suspicious Successes
+                    </span>
+
+                    <strong class="card-number">
+                        {{ suspicious_successes }}
+                    </strong>
+
+                    <span class="card-description">
+                        Successful login after repeated failures
+                    </span>
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Failed Login Attempts</h2>
+
+                        <p>
+                            Number of failed SSH logins grouped by IP address
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <img
+                        src="{{ url_for(
+                            'static',
+                            filename='failed_logins_by_ip.png'
+                        ) }}"
+                        alt="Failed login attempts by IP address"
+                    >
+                </div>
+
+            </section>
+
+            <section class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Security Alerts</h2>
+
+                        <p>
+                            Detailed information about suspicious activity
+                        </p>
+                    </div>
+
+                    <span class="alert-count">
+                        {{ total_alerts }} alerts
+                    </span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>IP Address</th>
+                                <th>Severity</th>
+                                <th>Failed Attempts</th>
+                                <th>Targeted Users</th>
+                                <th>Successful After Failures</th>
+                                <th>First Seen</th>
+                                <th>Last Seen</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for alert in alerts %}
+
+                                <tr>
+
+                                    <td class="ip-address">
+                                        {{ alert.ip_address }}
+                                    </td>
+
+                                    <td>
+                                        <span
+                                            class="severity-badge
+                                            severity-{{ alert.severity|lower }}"
+                                        >
+                                            {{ alert.severity }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {{ alert.failed_attempts }}
+                                    </td>
+
+                                    <td>
+                                        {{ alert.targeted_username }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if
+                                            alert.successful_after_failures
+                                            |string
+                                            |lower
+                                            == "yes"
+                                        %}
+
+                                            <span class="yes-badge">
+                                                Yes
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="no-badge">
+                                                No
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {{ alert.first_seen }}
+                                    </td>
+
+                                    <td>
+                                        {{ alert.last_seen }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                Python Cyber Project
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
