@@ -1,4 +1,4 @@
-# 🛡️ Mini Security Operations Center (SOC) – Linux Log Analyzer
+Mini Security Operations Center (SOC) – Linux Log Analyzer
 
 I built this project to get hands-on with what a real SOC analyst actually does day to day: staring at authentication logs, spotting the noise from the signal, and figuring out when a login attempt is just someone fat-fingering their password versus an actual brute-force attack in progress.
 
@@ -8,7 +8,7 @@ Think of it as a sandbox version of Blue Team work — log analysis, brute-force
 
 ---
 
-## 📌 What it does
+What it does
 
 ### Log generator
 Spins up realistic-looking SSH auth logs on demand, including:
@@ -43,7 +43,7 @@ A lightweight Flask dashboard so you're not just staring at a spreadsheet:
 
 ---
 
-# 🏗 Project structure
+Project structure
 
 ```
 mini-soc-linux-log-analyzer/
@@ -76,7 +76,7 @@ mini-soc-linux-log-analyzer/
 
 ---
 
-# ⚙️ Built with
+Built with
 
 - Python 3
 - Flask
@@ -89,7 +89,7 @@ mini-soc-linux-log-analyzer/
 
 ---
 
-# 🚀 Getting started
+Getting started
 
 Clone it down:
 
@@ -124,7 +124,7 @@ pip install -r requirements.txt
 
 ---
 
-# ▶️ How to use it
+How to use it
 
 ## 1. Generate some sample logs
 
@@ -152,7 +152,7 @@ Then just open `http://127.0.0.1:5000` in your browser and explore the results.
 
 ---
 
-# 📊 What the output looks like
+What the output looks like
 
 Console output while parsing:
 
@@ -191,7 +191,7 @@ Attempts:
 
 ---
 
-# 📈 Dashboard
+Dashboard
 
 Once it's running, the dashboard gives you a quick at-a-glance view:
 
@@ -204,7 +204,7 @@ Once it's running, the dashboard gives you a quick at-a-glance view:
 
 ---
 
-# 📷 Screenshots
+Screenshots
 
 I'll add real screenshots here once I've run through the app a few times — for now, here's where they'll live:
 
@@ -225,13 +225,13 @@ screenshots/
 
 ---
 
-# 🔐 A quick note on the data
+A quick note on the data
 
 Nothing in this repo is real. The `sample_auth.log` file is entirely synthetic — fictional users, fictional servers, fictional IPs, fictional everything. No personal data, no production data, nothing you'd need to worry about. It exists purely so the analyzer has something realistic to chew on.
 
 ---
 
-# 🎯 Why I built this
+Why I built this
 
 Mostly to get practical reps in on things that matter for Blue Team / SOC work:
 
@@ -244,7 +244,7 @@ Mostly to get practical reps in on things that matter for Blue Team / SOC work:
 
 ---
 
-# 🔮 Where I'd like to take this next
+Where I'd like to take this next
 
 There's a lot of room to grow this project. On my list:
 
@@ -263,7 +263,7 @@ There's a lot of room to grow this project. On my list:
 
 ---
 
-# 👨‍💻 About me
+About me
 
 **Bestin Jose**
 
@@ -272,7 +272,3 @@ MSc Web and Data Science, University of Koblenz
 I'm into cybersecurity, SOC/Blue Team work, Python automation, and Linux security in general — this project is part of that learning process, and I'll keep iterating on it as I pick up new skills.
 
 ---
-
-# 📄 License
-
-MIT License.
